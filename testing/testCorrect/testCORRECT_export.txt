@@ -1,0 +1,29 @@
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter a filename: export_database/Database exported to export_database/testOUT_bin2csv.csv
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: Exit

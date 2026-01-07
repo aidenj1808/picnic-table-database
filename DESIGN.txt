@@ -1,0 +1,244 @@
+---------------------------
+| CMPT 201 : Assignment 3 |
+---------------------------
+
+As this is the first group assignment in the chronology of computer science 
+courses at MacEwan University, there is a lot of opportunity for students
+to be stuck with poor team members. Fortunately, the three of us 
+effortlessly collaborated and there was never a moment of clashing.
+
+We all felt the pressure of a compressed semester but we were still able
+to stay ahead of schedule and maintain a good pace throughout the project. 
+Each contributor to this project put significant effort into their portions,
+and no one felt overworked or undervalued by their peers.
+
+Everyone communicated very well and there was rarely more than a couple hours
+of radio silence, aside from over night. We used git for the entirety of our
+work and our efforts amounted to just under 200 commits, at the time of writing.
+
+
+-------------------
+| DATABASE DESIGN | Thoughts on programming/development choices
+-------------------
+
+** How difficult did you expect the section to be?	
+** What challenges did you face while working on this section?
+** Would you have done anything differently given more time?
+
+
+___ importDB & exportDB - Jordan Beaubien, Andrew Dool & Aiden Lumley
+| Struct's are included within this section as they declared limits of import.
+| Once we had our ADTs settled, through significant discussion, there wasn't an 
+| opportunity for the import to fail because we had eliminated redundancy through
+| database design techniques we had learned in CMPT 291. The most important detail
+| for import was attention to detail, and once we had checked our algorithm per 
+| insertion into our tables, we were able to be confident in the execution of our
+| structure declarations. Later print debugging print functions confirmed our
+| insertion logic.
+
+
+___ countEntries - Aiden Lumley
+| Since counting entries takes into account stdin from the dashboard, it was
+| evident that these values had to be considered. To keep consistent, a member
+| code identifier was established for each call to countEntries helper functions
+| directly related to which member code that was inputted by the user. This
+| function was split into three helper functions as each worked with their
+| corresponding struct. Going into the implementation of this function I felt
+| counting would be fairly straightforward but soon into implementation it was
+| clear that a true understanding of how the lookup codes related to each
+| lookup tables was needed. The hardest challenge was figuring out a method to
+| successfully get the correct index corresponding to what needed to be counted
+| for.
+
+
+___ sortByMember - Aiden Lumley
+| As well with sorting by member this function had to consider stdin input from
+| the user. Since sortbyMember and countEntries was a 1:1 representation of
+| taking a member code as a parameter, the same member code identifiers were
+| used in a  exact replication. With the use of C's qsort function being
+| mandatory, each sorting process by member name needed its own compare function.
+| Before implementation I thought this function could be a little troubling
+| as my experience with qsort was very limited. Correct use of casting in the
+| compare functions needed great attention to detail as well as the return and
+| its correct strcmp parameters. The major challenge to this function was the
+| implementation of sorting by neighbourhood name. Since the neighbourhood names
+| were not stored in the main picnicTableTable this required a complete
+| change to the order of the values of picnicTableTable instead of qsorting them
+| directly. Instead the neighbourhoods were sorted based off their name member.
+| Properly using correct indexing of each picnic table and its neighbourhood
+| id with neighbourhoods id as a compare, it was successful in reassigning each
+| picnic table to its sorted order.
+
+
+___ editTableEntry - Jordan Beaubien
+| Andrew Dools' foreignTableIndex function made editTableEntry incredibly smooth as
+| the most technical logic was already completed. He took care of the abstraction 
+| and all that was left was ensuring that values passed to it were correctly formatted.
+| I expected this section to be fairly straight forward as it did not require much planning,
+| and I was able to push a tested function to the dashboard in a short amount of time.
+
+
+___ reportByWard & reportByNeighbourhood - Jordan Beaubien
+| Both functions were nearly identical to each other in concept, the only significant 
+| difference was relying on neighbourhood_name relying on neighbourhood_id which 
+| added more complexity to the qsort compare tool. I spent enough time thinking these 
+| functions through before I began writing any code. The simplest procedure was to 
+| get my hands on the sorted version of the data required to print-by and then just 
+| reference that sorted information on print. The list/array/ADT was slightly different 
+| for the two functions, but the logic was the same.
+
+
+___ compressDB & uncompressDB - Andrew Dool
+| Compression/uncompression can be written in paired functions for each struct type.
+| I experimented with a few methods of writing strings to binary, as those require 
+| additional information when reading back for a single string, the length is printed 
+| as an unsigned short, then the string itself (unsigned char might have been sufficient, 
+| but this is used sparingly enough that the extra byte won't amount to much overall).
+|
+| For a list of shorter strings, I instead print the number of strings, then the length 
+| of each string, then the strings themselves, this allows the lengths to be written in 
+| bitfields to save space. I decided that 5 bits per string length would be sufficient, 
+| allowing three lengths to be written to a single unsigned short. The downside is that 
+| this method only works for lists of strings that are known to be <32 characters; longer 
+| strings must use the single-string method instead.
+| 
+| With the string methods covered, the table structs involved the simple addition of a 
+| leading size value. Table structs stay quite small (<10), so one byte should be more 
+| than sufficient. The neighbourhood table can fill up, so its size is stored in two bytes 
+| instead. In either case, it was unnecessary to store both load and capacity, as capacity 
+| can easily be extrapolated from load based on the resizing formula.
+|
+| The PicnicTable struct provided some challenge. I first noted the rough maximum expected
+| values of each integer member and the minimum bit-size necessary to accommodate those
+| values, and made a rough guess of a safe amount of extra bits for clearance:
+|
+|         member	| max observed	  |	minimum bits    |	safe bits
+|   -------------------------------------------------------------------
+|       table_id  | 3185            |	12 (up to 4096)	|	15
+|        site_id  | ~999 (3 digits) |	10 (up to 1024)	|	12
+|        type_id  | 2               |	2               |	4-5
+|     surface_id  | 5               |	3               |	4-5
+|   structure_id  | 5               |	3               |	4-5
+|	  -------------------------------------------------------------------
+|		minimum bits: 30 (could fit in an unsigned long, but little room for error)
+|		safe bits: ~42 (too big to fit in one variable)
+|
+| With this estimate in mind, I selected a bitfield layout to accommodate the necessary bits:
+|	table_id in an unsigned short: 16 bits total
+|	site_id(1), type_id(2), surface_id(3), and structure_id(4) in an unsigned long, 
+| respectively taking 14, 6, 6, and 6 bits:
+|	      1111 1111 1111 1122
+|	      2222 3333 3344 4444
+| This arrangement gives significant buffer room for each value, without compromising 
+| too much on wasted bits. With bitfields and string functions sorted, the final 
+| compress/uncompress functions could be built up as a sequence of those simpler functions.
+| 
+| My first implementation only used the writeBinaryString function to write one string at a time.
+| This was able to compress the 500156-byte PicnicTable.csv into a 292632-byte bin. After 
+| implementing the function to write many short strings and optimizing the rest of the stack, 
+| I was able to further compress it into a 234574-byte bin. This final compression is 0.469 
+| times the original file size.
+|
+| I have considered that further compression could be achieved by reducing the size 
+| needed for each char, under the assumption that only a hand full of characters are 
+| actually used in the csv files. This would likely be a lot of work for a very small 
+| optimization, so I decided not to pursue that idea further for this project.
+
+
+___ freeDB - Aiden Lumley & Andrew Dool
+| As each table had a constructor function, they each had their own destructing-free
+| function, in order to balance the signal flow of each ADT and to containerize the life
+| and the death of each structure. Building and free'ing structs is a regular topic in
+| our assignments, the hardest part was accurate referencing through our foreign tables.
+
+
+___ dbTest & printDebugging - Jordan Beaubien
+| Ultimately, this test/demonstration program needs to display that each function, 
+| functions. Using pragmatic input and output respectively to and from the program, 
+| dbTest uses it's own exported files to verify it's own compressed files. At the 
+| beginning, the database is compressed, so that at the end it can be freed, uncompressed,
+| exported again and finally compared to the originally imported dataset. The program
+| efficiently demonstrates the strength and success of our databases data processing ability.
+|
+| Throughout dbTest I ensured that each part of our program works for values that do
+| exist and values that do not exist; it is important to minimize any redundant testing
+| as to not waste code trudging a previously traced path. All functions are tested fully 
+| enough to show intended usage and output while trying to minimize any overlap with 
+| the dedicated testing covered while testing the dashboard in test rules through the 
+| overall experience of interacting with our interface (I should debug that run-on
+| sentence...).
+|
+| I wanted to add a diff statement after the sortByMember() section to prove the success
+| of each export, but the two picnic table entries that are near-exactly the same would swap
+| their order during dbTest; while this was not the case in my test rules using the 
+| dashboard interface. Aside from the two lines being flipped, the diff is successful 
+| which makes mentioning this case worthwhile, but not worthwhile enough to include a 
+| diff statement at that point within dbTest. Given more time I would have tested more
+| with ordering of operations to get to a clean diff command.
+| ----->>>>>>>>> I was able to solve this issue be manufacturing a generic dataset.
+
+
+___ dashboard - Jordan Beaubien
+| There are three things I care about in an interface: does it fulfill the need, is it
+| pleasant to interact with, and importantly, can I destroy it purely with keyboard
+| input after it has started running. 
+| 
+| Pleasant to interact with is easy because I have a passion for well structured and 
+| choreographed print statements, and I have already set out many examples throughout
+| the various table displays that I can use as a contextual guideline. I encouraged 
+| consistency between selection 'screens' for the various dashboard choices and noted
+| at what space-depth the eye traced in order to simplify any strain; just because the 
+| interface is simple doesn't mean it deserves to be cluttered.
+| 
+| Second priority was functionality, interaction must be top priority because we don't 
+| care if unpleasant tools work or not, and we always just expect the tools that we do
+| care for to operate perfectly at all times. I did my best to compartmentalize the 
+| dashboard into helper functions, with one for each choice. It allowed me to pre-build
+| the pipelines to each of our functions prior to their completion and let me test 
+| ahead of time so that when it came to implementing the logic of each choice, the inputs were
+| already validated and flushed with confidence. 
+| 
+| Lastly, how frail is the dashboard? I believe that it is flexible, dynamic, robust,
+| and most importantly, stubborn. If you don't give it one of the choices it presents
+| you with, then it just keeps asking for your response. Pick an acceptable option or just type
+| '7' and quit. I have one final day of pressure testing ahead of me that will yield a 
+| silly text file to be redirected into dashboard. I both hope to find many vulnerabilities 
+| and as much as I hope to find none. 
+
+
+
+
+
+--------------
+| CHALLENGES | (Summary)
+--------------
+
+- Resize, realloc not NULL'ing new values
+- Correct casting for compare functions needed for qsort
+- Correct use of Neighbourhood struct array neighbourhoods members id and name
+- Sorting members based off of neighbourhood name, PicnicTable struct array
+  needed to be copied and sorted by reassigning its elements in a sorted order
+
+
+---------------
+| SPEED BUMPS | (We initially noted all issues, but as timelines approached we became less efficient)
+---------------
+
+Testing 01 : create dbTest (June 9th, 2023)
+
+seg fault in DB.c line 56 -> DB isn't allocated. Create function to initialize database
+seg fault in DB.c line 67 -> fgets() / inputTable()
+invalid read in DB_impl.c line 60 -> table->type[0] is read before allocated / add check for null pointer
+invalid read in DB_impl.c line 82 -> neighbourhoodTable->neighbourhoods[0] is read before allocated / add check for null pointer
+loadDB is loading 12 tables instead of 11 -> need to clear the header before adding tables
+Memory leaks DB_impl.c line 102 -> Converted picnicTableTable to pointer array for simpler allocation, easier to trace
+Memory leaks DB_impl.c lines 115 & 116 -> invalid read on line 70 of aidens_DB.c / index functions were incrementing too early and skipping index 0
+
+Testing 02 : create dbTest (June 10th, 2023)
+
+seg fault in DB_impl.c line 188 (freeTable) by DB.c line 130 (freeDB) -> Conditional jump or move depends on uninitialised value(s)
+seg fault in DB_impl.c line 188 (freeTable) by DB.c line 131 (freeDB) -> Conditional jump or move depends on uninitialised value(s)
+seg fault in DB_impl.c line 222 (freeNeighbourhoodTable) by DB.c line 132 (freeDB) -> Conditional jump or move depends on uninitialised value(s)
+^^^ realloc doesn't zero out new values; needed to assign null pointers to arrays after resize
+
+invalid read in DB.c line 116 (reportByWard) / malloc on line 102 does not assign to NULL; strcmp refers to uninitizlized value

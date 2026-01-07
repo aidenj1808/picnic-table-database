@@ -1,0 +1,13 @@
+4
+0
+1
+Non-Euclidean Table
+4
+0
+2
+Cartesian plane
+4
+0
+3
+Hausdorff Dimensions
+7

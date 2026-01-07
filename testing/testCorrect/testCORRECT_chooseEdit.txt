@@ -1,0 +1,89 @@
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter number of table entry to modify, 
+available id num ranges from [0, 10]
+  table id: 
+Enter     (1) TableType, 
+  member  (2) Surface,   
+    code: (3) Structure 
+
+  --> Choice: 
+Enter new value: 
+The edited table entry is:
+461,Non-euclidean Table,Wood,Aggregate,83 AVENUE NW,3270,LAURIER HEIGHTS,WARD 05,53.5164666961262,-113.56908689592,"(53.5164666961262, -113.56908689592)"
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter number of table entry to modify, 
+available id num ranges from [0, 10]
+  table id: 
+Enter     (1) TableType, 
+  member  (2) Surface,   
+    code: (3) Structure 
+
+  --> Choice: 
+Enter new value: 
+The edited table entry is:
+461,Non-euclidean Table,Cartesian Plane,Aggregate,83 AVENUE NW,3270,LAURIER HEIGHTS,WARD 05,53.5164666961262,-113.56908689592,"(53.5164666961262, -113.56908689592)"
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter number of table entry to modify, 
+available id num ranges from [0, 10]
+  table id: 
+Enter     (1) TableType, 
+  member  (2) Surface,   
+    code: (3) Structure 
+
+  --> Choice: 
+Enter new value: 
+The edited table entry is:
+461,Non-euclidean Table,Cartesian Plane,Hausdorff Dimensions,83 AVENUE NW,3270,LAURIER HEIGHTS,WARD 05,53.5164666961262,-113.56908689592,"(53.5164666961262, -113.56908689592)"
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: Exit

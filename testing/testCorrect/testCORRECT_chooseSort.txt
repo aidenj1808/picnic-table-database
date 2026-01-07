@@ -1,0 +1,134 @@
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Choose           (1) TableType, (4) Nbhd_id,  
+  attribute      (2) Surface,   (5) Nbhd_Name,
+     to sort by: (3) Structure, (6) Ward      
+
+         --> Choice: 
+Database exported to export_sorted/tableTypeOUT.csv
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Choose           (1) TableType, (4) Nbhd_id,  
+  attribute      (2) Surface,   (5) Nbhd_Name,
+     to sort by: (3) Structure, (6) Ward      
+
+         --> Choice: 
+Database exported to export_sorted/surfaceMaterialOUT.csv
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Choose           (1) TableType, (4) Nbhd_id,  
+  attribute      (2) Surface,   (5) Nbhd_Name,
+     to sort by: (3) Structure, (6) Ward      
+
+         --> Choice: 
+Database exported to export_sorted/structuralMaterialOUT.csv
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Choose           (1) TableType, (4) Nbhd_id,  
+  attribute      (2) Surface,   (5) Nbhd_Name,
+     to sort by: (3) Structure, (6) Ward      
+
+         --> Choice: 
+Database exported to export_sorted/neighbourhoodIDOUT.csv
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Choose           (1) TableType, (4) Nbhd_id,  
+  attribute      (2) Surface,   (5) Nbhd_Name,
+     to sort by: (3) Structure, (6) Ward      
+
+         --> Choice: 
+Database exported to export_sorted/neighbourhoodNameOUT.csv
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Choose           (1) TableType, (4) Nbhd_id,  
+  attribute      (2) Surface,   (5) Nbhd_Name,
+     to sort by: (3) Structure, (6) Ward      
+
+         --> Choice: 
+Database exported to export_sorted/WardOUT.csv
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: Exit

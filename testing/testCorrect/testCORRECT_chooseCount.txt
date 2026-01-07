@@ -1,0 +1,182 @@
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+table_type : <Square Picnic Table> appeared in the table 9 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+surface_material : <Wood> appeared in the table 10 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+structure_material : <Wood> appeared in the table 2 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+neighbourhood_id : <6510> appeared in the table 1 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+neighbourhood_id : <APPLE> appeared in the table 0 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+neighbourhood_name : <> appeared in the table 0 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+neighbourhood_name : <RIVER VALLEY VICTORIA> appeared in the table 2 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: 
+Enter     (1) TableType, (4) Nbhd_id,  
+  member  (2) Surface,   (5) Nbhd_Name,
+    code: (3) Structure, (6) Ward      
+
+  --> Choice: 
+      Enter value: 
+ward : <WARD 11> appeared in the table 1 time(s)
+
+---------------------------
+|  PICNIC TABLE DATABASE  |
+---------------------------
+|  (1) Export Database    |
+|  (2) Count Entries      |
+|  (3) Sort By...         |
+|  (4) Edit Entry         |
+|  (5) Report By...       |
+|  (6) Compress database  |
+|  (7) Exit Session       |
+---------------------------
+
+Option: Exit

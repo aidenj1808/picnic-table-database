@@ -1,0 +1,12 @@
+Id,Table Type,Surface Material,Structural Material,Street / Avenue,Neighbourhood Id,Neighbourhood Name,Ward,Latitude,Longitude,Location
+5,type6,surf7,struc6,street1,nid2,nn_c,w0,la5,lo5,"(la5, lo5)"
+2,type3,surf1,struc4,street6,nid3,nn_e,w1,la1,lo2,"(la1, lo2)"
+6,type1,surf6,struc10,street4,nid9,nn_d,w10,la10,lo6,"(la10, lo6)"
+4,type0,surf8,struc8,street0,nid4,nn_b,w2,la9,lo4,"(la9, lo4)"
+7,type10,surf0,struc1,street7,nid6,nn_a,w3,la4,lo7,"(la4, lo7)"
+8,type7,surf10,struc2,street3,nid7,nn_i,w4,la6,lo8,"(la6, lo8)"
+1,type8,surf4,struc9,street10,nid0,nn_h,w5,la8,lo1,"(la8, lo1)"
+3,type9,surf2,struc0,street5,nid8,nn_k,w6,la0,lo3,"(la0, lo3)"
+0,type4,surf9,struc3,street9,nid10,nn_j,w7,la2,lo0,"(la2, lo0)"
+10,type5,surf3,struc7,street2,nid5,nn_f,w8,la7,lo10,"(la7, lo10)"
+9,type2,surf5,struc5,street8,nid1,nn_g,w9,la3,lo9,"(la3, lo9)"
